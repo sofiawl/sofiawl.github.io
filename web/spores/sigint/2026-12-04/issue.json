@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-04",
+  "opener": "Standard Transformers stack distinct layers to build deep representations, paying for parameter capacity with every step of depth. Looped architectures break that link by passing hidden representations through the exact same weights across multiple recursive passes. By reusing layer parameters over successive depth loops, the model accumulates effective depth without adding a single new weight to disk. The catch has always been efficiency, since looping usually requires recalculating states or stalling on sequential token dependencies across iterations. Decoupling recurrent memory from intermediate residual streams allows models to recycle cached keys and values across passes, turning looped depth into a compute-only dial during inference.",
+  "opener_url": "https://arxiv.org/abs/2611.34923",
+  "top": [
+    {
+      "body": "The National Security Agency is now advising an immediate transition to post-quantum cryptography. Treat the timeline seriously if you maintain long-lived infrastructure.",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "label": "Link",
+      "source": "Hacker News",
+      "title": "NSA advises immediate transition to post-quantum cryptography"
+    },
+    {
+      "body": "Amazon released Ergo, a 1.1-trillion parameter open-weights model using 55 billion active parameters per token. Useful if you want near-frontier reasoning on AWS custom silicon.",
+      "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+      "label": "Read",
+      "source": "Latent Space",
+      "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?"
+    },
+    {
+      "body": "Alibaba released Qwen4-35B-A3B, a multimodal mixture-of-experts model running on only 3.8 billion active parameters per token. A solid candidate for high-efficiency on-device workloads.",
+      "url": "https://huggingface.co/blog/qwen4",
+      "label": "Read",
+      "source": "Hugging Face blog",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device"
+    },
+    {
+      "body": "Nvidia's board unanimously voted to reinstate Jensen Huang as CEO following discussions with the US government. A sharp reversal for Nvidia after shares plummeted 33 percent.",
+      "url": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html",
+      "label": "Link",
+      "source": "Hacker News",
+      "title": "Nvidia Reinstates Jensen Huang as CEO"
+    }
+  ],
+  "rest": [
+    {
+      "body": "Google Research released MedGemma 2, an open medical model based on Gemma 4 featuring native clinical tool calling. Worth investigating for private, on-premises healthcare setups.",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "label": "Read",
+      "source": "Google Research",
+      "title": "Introducing MedGemma 2: Our most capable open model for health AI developers"
+    },
+    {
+      "body": "Motion Mamba 2.0 combines recurrent Mamba states and dynamic attention slots for long-horizon humanoid control up to 39 seconds. Robotics teams running real-time locomotion should inspect the execution speedups.",
+      "url": "https://arxiv.org/abs/2611.29897",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control"
+    },
+    {
+      "body": "Researchers introduced symmetric erasure to Gated DeltaNet-2, proving an O(T) recurrent bound that fixes training divergence on long contexts. An essential fix for teams training linear attention hybrids.",
+      "url": "https://arxiv.org/abs/2611.34051",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability"
+    },
+    {
+      "body": "Depth Pro 2 estimates full-resolution metric depth across images and video using a single network. Practical if your vision pipelines struggle with flickering video depth maps.",
+      "url": "https://arxiv.org/abs/2611.26603",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "Depth Pro 2: Sharp and Temporally Consistent Metric Monocular Depth"
+    },
+    {
+      "body": "Coding agents writing rendering programs outperformed direct video generation models by over 0.22 points on the visual reasoning suite VBVR-Pro-Bench. A clever reminder that symbolic code often beats pixel diffusion.",
+      "url": "https://arxiv.org/abs/2611.34813",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models"
+    },
+    {
+      "body": "The GLM team announced GLM-5.4, their first looped transformer designed for generalized code synthesis. Worth tracking to see whether parameter-reusing loop architectures hold up in practice.",
+      "url": "https://z.ai/blog/glm-5.4",
+      "label": "Link",
+      "source": "Hacker News",
+      "title": "GLM-5.4: Toward generalized coding with our first loop transformer"
+    },
+    {
+      "body": "Nvdriver provides a clean-room Rust Linux kernel driver for Nvidia GPUs that drops into existing CUDA, PyTorch, and display user spaces. An impressive effort if you want unencumbered hardware control.",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "label": "Link",
+      "source": "Hacker News",
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs"
+    },
+    {
+      "body": "Astral launched ty 1.0, a fast Rust-based Python type checker that delivered a 24x median speedup during internal rollout at OpenAI. A no-brainer upgrade if mypy stalls your CI pipelines.",
+      "url": "https://astral.sh/blog/ty-1.0",
+      "label": "Link",
+      "source": "Hacker News",
+      "title": "Ty 1.0: Fast Python type checker and language server"
+    },
+    {
+      "body": "Google Research introduced DeepCrossAttention, replacing standard additive residual connections with dynamic layer routing to hit benchmark targets up to three times faster. Relevant if you want lower perplexity without ballooning parameters.",
+      "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+      "label": "Read",
+      "source": "Hacker News",
+      "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster"
+    },
+    {
+      "body": "Researchers showed that a 27B model can rewrite its own weights without gradient training, lifting accuracy by 6.6 points on unseen tasks. Unproven in production, but a fascinating look at weight editing.",
+      "url": "https://arxiv.org/abs/2611.21885",
+      "label": "Link",
+      "source": "Hacker News",
+      "title": "Language Models Can Rewrite Their Own Weights"
+    },
+    {
+      "body": "Proteins designed by GPT-6.2 showed evidence of binding across five targets in wet-lab tests with Onava. An intriguing step for general foundation models in protein design.",
+      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+      "label": "Paper",
+      "source": "Hacker News",
+      "title": "GPT-6 models demonstrate intrinsic protein-design capabilities"
+    },
+    {
+      "body": "Molmo 3 adds 3D grounding and native segmentation to open-weight vision models across 4B and 8B sizes. Promising if your embodied agents need accurate spatial pointing.",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "label": "Read",
+      "source": "Hugging Face blog",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model"
+    },
+    {
+      "body": "Google DeepMind's Gemini 4 Neon set a Day-1 usage record on paid APIs, driving Perplexity to pass 120 billion Neon tokens. A notable comeback for DeepMind's frontier deployment.",
+      "url": "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
+      "label": "Read",
+      "source": "Latent Space",
+      "title": "[AINews] Gemini 4 Neon marks GDM's full return as a Frontier Lab"
+    }
+  ]
+}

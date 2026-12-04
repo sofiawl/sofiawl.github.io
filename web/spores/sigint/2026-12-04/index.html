@@ -1,0 +1,141 @@
+<title>SIGINT, 4 Dec 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --paper: #f1f0f6;
+  --sheet: #fbfbfd;
+  --ink: #1c1a2e;
+  --muted: #5d5a75;
+  --rule: #d9d6e6;
+  --box: #d3236c;
+  --box-ink: #ffffff;
+  --cue: #0b8379;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --text: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14131d; --sheet: #1c1b28; --ink: #ecebf4; --muted: #a29fba;
+    --rule: #33314a; --box: #ff5a9b; --box-ink: #14131d; --cue: #45d3c4; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14131d; --sheet: #1c1b28; --ink: #ecebf4; --muted: #a29fba;
+  --rule: #33314a; --box: #ff5a9b; --box-ink: #14131d; --cue: #45d3c4; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.1rem/1.6 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+.wrap {
+  max-width: 42rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2rem 4rem;
+  display: grid; gap: 3rem;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--box); outline-offset: 3px; border-radius: 2px; }
+.mono { font: 500 0.72rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+header { display: grid; gap: 0.6rem; }
+header .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; color: var(--muted); }
+h1 {
+  margin: 0; font: 800 clamp(3.4rem, 17vw, 6.5rem)/0.85 var(--display);
+  letter-spacing: -0.045em; font-variation-settings: "opsz" 96;
+}
+h1 span { color: var(--box); }
+header p { margin: 0; color: var(--muted); font-style: italic; }
+.opener { position: relative; padding: 2.2rem 1.4rem 1.6rem; background: var(--sheet); border: 1.5px dashed var(--cue); }
+.opener .tag { position: absolute; top: -0.7rem; left: 1rem; background: var(--cue); color: var(--sheet); padding: 0.3rem 0.5rem; }
+.opener p { margin: 0; font-size: clamp(1.3rem, 5.2vw, 1.6rem); line-height: 1.42; text-wrap: pretty; }
+.opener p::first-letter {
+  float: left; font: 800 3.6em/0.8 var(--display); color: var(--cue);
+  margin: 0.08em 0.1em 0 0;
+}
+.opener .go { margin-top: 1.2rem; }
+h2 { margin: 0; display: flex; align-items: baseline; gap: 0.8rem; font: 700 1.6rem/1 var(--display); letter-spacing: -0.02em; }
+h2 .mono { color: var(--muted); font-weight: 500; }
+h2::after { content: ""; flex: 1; border-top: 1.5px solid var(--ink); transform: translateY(-0.3rem); }
+section { display: grid; gap: 2.4rem; }
+.top { display: grid; gap: 3rem; }
+.box {
+  position: relative; padding: 1.8rem 1.2rem 1.2rem;
+  --c: var(--box); --l: 18px; --w: 2.5px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top right / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--l),
+    var(--sheet);
+  background-repeat: no-repeat;
+}
+.box .tag {
+  position: absolute; top: 0; left: 0; transform: translateY(-100%);
+  background: var(--box); color: var(--box-ink); padding: 0.32rem 0.5rem 0.28rem;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.box h3 { margin: 0 0 0.5rem; font: 700 1.55rem/1.1 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.box p { margin: 0; }
+.go {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; margin-top: 0.6rem;
+  font: 700 1rem/1 var(--display); text-decoration: none; color: var(--box);
+}
+.go span { transition: transform 0.2s; }
+.go:hover span, .go:focus-visible span { transform: translateX(4px); }
+.rest { list-style: none; margin: 0; padding: 0; display: grid; }
+.rest li { padding-block: 1rem 0.4rem; border-top: 1px solid var(--rule); display: grid; gap: 0.3rem; }
+.rest li:last-child { border-bottom: 1px solid var(--rule); }
+.rest h3 { margin: 0; font: 700 1.12rem/1.25 var(--display); letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
+.rest .src { color: var(--cue); }
+.rest p { margin: 0; font-size: 1.02rem; color: var(--ink); }
+.rest .go { margin-top: 0; font-size: 0.95rem; }
+footer { color: var(--muted); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .go span { transition: none; } }
+</style>
+<div class="wrap">
+<header>
+<div class="meta mono"><span>Issue of 4 December 2026</span><span>17 stories</span></div>
+<h1>SIG<span>INT</span></h1>
+<p>Computer vision and AI, collected every fifteen days.</p>
+</header>
+<aside class="opener"><span class="tag mono">Did you know</span><p>Standard Transformers stack distinct layers to build deep representations, paying for parameter capacity with every step of depth. Looped architectures break that link by passing hidden representations through the exact same weights across multiple recursive passes. By reusing layer parameters over successive depth loops, the model accumulates effective depth without adding a single new weight to disk. The catch has always been efficiency, since looping usually requires recalculating states or stalling on sequential token dependencies across iterations. Decoupling recurrent memory from intermediate residual streams allows models to recycle cached keys and values across passes, turning looped depth into a compute-only dial during inference.</p><a class="go" href="https://arxiv.org/abs/2611.34923" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></aside>
+<section>
+<h2>Top stories <span class="mono">4</span></h2>
+<div class="top">
+<article class="box"><span class="tag mono">Hacker News</span><p>The National Security Agency is now advising an immediate transition to post-quantum cryptography. Treat the timeline seriously if you maintain long-lived infrastructure.</p><a class="go" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">Link <span aria-hidden="true">&rarr;</span></a></article>
+<article class="box"><span class="tag mono">Latent Space</span><p>Amazon released Ergo, a 1.1-trillion parameter open-weights model using 55 billion active parameters per token. Useful if you want near-frontier reasoning on AWS custom silicon.</p><a class="go" href="https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></article>
+<article class="box"><span class="tag mono">Hugging Face blog</span><p>Alibaba released Qwen4-35B-A3B, a multimodal mixture-of-experts model running on only 3.8 billion active parameters per token. A solid candidate for high-efficiency on-device workloads.</p><a class="go" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></article>
+<article class="box"><span class="tag mono">Hacker News</span><p>Nvidia&#x27;s board unanimously voted to reinstate Jensen Huang as CEO following discussions with the US government. A sharp reversal for Nvidia after shares plummeted 33 percent.</p><a class="go" href="https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html" target="_blank" rel="noopener">Link <span aria-hidden="true">&rarr;</span></a></article>
+</div>
+</section>
+<section>
+<h2>The rest <span class="mono">13</span></h2>
+<ul class="rest">
+<li><span class="src mono">Google Research</span><p>Google Research released MedGemma 2, an open medical model based on Gemma 4 featuring native clinical tool calling. Worth investigating for private, on-premises healthcare setups.</p><a class="go" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>Motion Mamba 2.0 combines recurrent Mamba states and dynamic attention slots for long-horizon humanoid control up to 39 seconds. Robotics teams running real-time locomotion should inspect the execution speedups.</p><a class="go" href="https://arxiv.org/abs/2611.29897" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>Researchers introduced symmetric erasure to Gated DeltaNet-2, proving an O(T) recurrent bound that fixes training divergence on long contexts. An essential fix for teams training linear attention hybrids.</p><a class="go" href="https://arxiv.org/abs/2611.34051" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>Depth Pro 2 estimates full-resolution metric depth across images and video using a single network. Practical if your vision pipelines struggle with flickering video depth maps.</p><a class="go" href="https://arxiv.org/abs/2611.26603" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>Coding agents writing rendering programs outperformed direct video generation models by over 0.22 points on the visual reasoning suite VBVR-Pro-Bench. A clever reminder that symbolic code often beats pixel diffusion.</p><a class="go" href="https://arxiv.org/abs/2611.34813" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">Hacker News</span><p>The GLM team announced GLM-5.4, their first looped transformer designed for generalized code synthesis. Worth tracking to see whether parameter-reusing loop architectures hold up in practice.</p><a class="go" href="https://z.ai/blog/glm-5.4" target="_blank" rel="noopener">Link <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">Hacker News</span><p>Nvdriver provides a clean-room Rust Linux kernel driver for Nvidia GPUs that drops into existing CUDA, PyTorch, and display user spaces. An impressive effort if you want unencumbered hardware control.</p><a class="go" href="https://github.com/QuixiAI/nvdriver" target="_blank" rel="noopener">Link <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">Hacker News</span><p>Astral launched ty 1.0, a fast Rust-based Python type checker that delivered a 24x median speedup during internal rollout at OpenAI. A no-brainer upgrade if mypy stalls your CI pipelines.</p><a class="go" href="https://astral.sh/blog/ty-1.0" target="_blank" rel="noopener">Link <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">Hacker News</span><p>Google Research introduced DeepCrossAttention, replacing standard additive residual connections with dynamic layer routing to hit benchmark targets up to three times faster. Relevant if you want lower perplexity without ballooning parameters.</p><a class="go" href="https://research.google/blog/supercharging-transformer-residual-connections/" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">Hacker News</span><p>Researchers showed that a 27B model can rewrite its own weights without gradient training, lifting accuracy by 6.6 points on unseen tasks. Unproven in production, but a fascinating look at weight editing.</p><a class="go" href="https://arxiv.org/abs/2611.21885" target="_blank" rel="noopener">Link <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">Hacker News</span><p>Proteins designed by GPT-6.2 showed evidence of binding across five targets in wet-lab tests with Onava. An intriguing step for general foundation models in protein design.</p><a class="go" href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">Hugging Face blog</span><p>Molmo 3 adds 3D grounding and native segmentation to open-weight vision models across 4B and 8B sizes. Promising if your embodied agents need accurate spatial pointing.</p><a class="go" href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">Latent Space</span><p>Google DeepMind&#x27;s Gemini 4 Neon set a Day-1 usage record on paid APIs, driving Perplexity to pass 120 billion Neon tokens. A notable comeback for DeepMind&#x27;s frontier deployment.</p><a class="go" href="https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></li>
+</ul>
+</section>
+<footer class="mono">Next issue in 15 days</footer>
+</div>
