@@ -1,0 +1,140 @@
+<title>SIGINT, 19 Dec 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --paper: #f1f0f6;
+  --sheet: #fbfbfd;
+  --ink: #1c1a2e;
+  --muted: #5d5a75;
+  --rule: #d9d6e6;
+  --box: #d3236c;
+  --box-ink: #ffffff;
+  --cue: #0b8379;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --text: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14131d; --sheet: #1c1b28; --ink: #ecebf4; --muted: #a29fba;
+    --rule: #33314a; --box: #ff5a9b; --box-ink: #14131d; --cue: #45d3c4; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14131d; --sheet: #1c1b28; --ink: #ecebf4; --muted: #a29fba;
+  --rule: #33314a; --box: #ff5a9b; --box-ink: #14131d; --cue: #45d3c4; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.1rem/1.6 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+.wrap {
+  max-width: 42rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2rem 4rem;
+  display: grid; gap: 3rem;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--box); outline-offset: 3px; border-radius: 2px; }
+.mono { font: 500 0.72rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+header { display: grid; gap: 0.6rem; }
+header .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; color: var(--muted); }
+h1 {
+  margin: 0; font: 800 clamp(3.4rem, 17vw, 6.5rem)/0.85 var(--display);
+  letter-spacing: -0.045em; font-variation-settings: "opsz" 96;
+}
+h1 span { color: var(--box); }
+header p { margin: 0; color: var(--muted); font-style: italic; }
+.opener { position: relative; padding: 2.2rem 1.4rem 1.6rem; background: var(--sheet); border: 1.5px dashed var(--cue); }
+.opener .tag { position: absolute; top: -0.7rem; left: 1rem; background: var(--cue); color: var(--sheet); padding: 0.3rem 0.5rem; }
+.opener p { margin: 0; font-size: clamp(1.3rem, 5.2vw, 1.6rem); line-height: 1.42; text-wrap: pretty; }
+.opener p::first-letter {
+  float: left; font: 800 3.6em/0.8 var(--display); color: var(--cue);
+  margin: 0.08em 0.1em 0 0;
+}
+.opener .go { margin-top: 1.2rem; }
+h2 { margin: 0; display: flex; align-items: baseline; gap: 0.8rem; font: 700 1.6rem/1 var(--display); letter-spacing: -0.02em; }
+h2 .mono { color: var(--muted); font-weight: 500; }
+h2::after { content: ""; flex: 1; border-top: 1.5px solid var(--ink); transform: translateY(-0.3rem); }
+section { display: grid; gap: 2.4rem; }
+.top { display: grid; gap: 3rem; }
+.box {
+  position: relative; padding: 1.8rem 1.2rem 1.2rem;
+  --c: var(--box); --l: 18px; --w: 2.5px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top right / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--l),
+    var(--sheet);
+  background-repeat: no-repeat;
+}
+.box .tag {
+  position: absolute; top: 0; left: 0; transform: translateY(-100%);
+  background: var(--box); color: var(--box-ink); padding: 0.32rem 0.5rem 0.28rem;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.box h3 { margin: 0 0 0.5rem; font: 700 1.55rem/1.1 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.box p { margin: 0; }
+.go {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; margin-top: 0.6rem;
+  font: 700 1rem/1 var(--display); text-decoration: none; color: var(--box);
+}
+.go span { transition: transform 0.2s; }
+.go:hover span, .go:focus-visible span { transform: translateX(4px); }
+.rest { list-style: none; margin: 0; padding: 0; display: grid; }
+.rest li { padding-block: 1rem 0.4rem; border-top: 1px solid var(--rule); display: grid; gap: 0.3rem; }
+.rest li:last-child { border-bottom: 1px solid var(--rule); }
+.rest h3 { margin: 0; font: 700 1.12rem/1.25 var(--display); letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
+.rest .src { color: var(--cue); }
+.rest p { margin: 0; font-size: 1.02rem; color: var(--ink); }
+.rest .go { margin-top: 0; font-size: 0.95rem; }
+footer { color: var(--muted); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .go span { transition: none; } }
+</style>
+<div class="wrap">
+<header>
+<div class="meta mono"><span>Issue of 19 December 2026</span><span>16 stories</span></div>
+<h1>SIG<span>INT</span></h1>
+<p>Computer vision and AI, collected every fifteen days.</p>
+</header>
+<aside class="opener"><span class="tag mono">Did you know</span><p>Traditional 3D vision pipelines run standalone object detectors on isolated frames before passing tabular coordinates to a language model. By projecting multi-view camera features and depth directly into patch tokens, an autoregressive model can process continuous geometric space alongside text prompts. The attention layers cross-reference ray geometry across viewpoints simultaneously rather than resolving bounding box conflicts post hoc. This allows the network to predict oriented 3D bounding boxes straight from language cues through standard next-token loss.</p><a class="go" href="https://arxiv.org/abs/2612.19038" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></aside>
+<section>
+<h2>Top stories <span class="mono">4</span></h2>
+<div class="top">
+<article class="box"><span class="tag mono">Hacker News</span><p>GPT-6.3 Astra scores higher on Terminal-Bench 4.1 than Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable&#x27;s task cost. That cost advantage matters for long coding runs.</p><a class="go" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></article>
+<article class="box"><span class="tag mono">Hacker News</span><p>Skydive executes desktop actions on macOS via text or voice over 10 times faster than earlier ChatGPT computer use. Interactive speeds make desktop agent workflows practical rather than an exercise in waiting.</p><a class="go" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></article>
+<article class="box"><span class="tag mono">Hacker News</span><p>Anthropic and OpenAI found mathematical weaknesses in existing internet cryptography, prompting both labs to target migration by the first half of 2027. A stark reminder that current encryption standards face shrinking shelf lives.</p><a class="go" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></article>
+<article class="box"><span class="tag mono">Hacker News</span><p>Nano Banana 3 adds layer splitting, hex-code recoloring, and native transparent background exports to image generation. Targeted layer editing finally makes image models practical for graphic design pipelines.</p><a class="go" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></article>
+</div>
+</section>
+<section>
+<h2>The rest <span class="mono">12</span></h2>
+<ul class="rest">
+<li><span class="src mono">HF Daily Papers</span><p>360-JEPA adapts visual backbones to equirectangular distortion across 85,000 panoramas in 1.5 GPU hours by predicting momentum-teacher representations along physical rays. A clever self-supervised shortcut that fixes distortion without custom architectures.</p><a class="go" href="https://arxiv.org/abs/2612.22573" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>LingSante-3.1-flash releases as an open-weight mixture-of-experts model with 560B total and 25B active parameters per token. A rare open release tackling multi-stage clinical workflows directly.</p><a class="go" href="https://arxiv.org/abs/2612.16318" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>Qwen-SVG unifies text, vector graphics, animation, and audio generation under a single code-generation format using discrete cosine transform coefficients. Treating multimodal generation as pure executable code sidesteps messy cross-modal tokenizers.</p><a class="go" href="https://arxiv.org/abs/2612.15631" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>CausalViT uses recurrent delta attention across frames and drops up to 75% of visual tokens with PatchSelector for a 2.23x prefill speedup. Essential efficiency for streaming long video directly into language contexts.</p><a class="go" href="https://arxiv.org/abs/2612.11463" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>MiniMax Sparse Attention 2 cuts per-token KV cache fourfold over MiniMax-M3 and moves KV loading off the critical path. Co-designing attention sparsity around memory access delivers actual throughput where theoretical FLOP reductions fail.</p><a class="go" href="https://arxiv.org/abs/2612.07395" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>ReMemSplat queries past 3D Gaussians through spatial rendering and token retrieval to avoid redundant representations during streaming scene reconstruction. A clean fix for the memory bloat that plagues continuous feed-forward splatting.</p><a class="go" href="https://arxiv.org/abs/2612.17335" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>SLICE limits diffusion steps to edit-related tokens and measures drift with periodic dense evaluations, achieving a 2.35x speedup on FLUX.1 Kontext. A practical inference trick that accelerates localized edits without retraining.</p><a class="go" href="https://arxiv.org/abs/2612.16694" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>WM4VLA predicts future visual observations at scheduled execution horizons, cutting world-model latency from 4.18 seconds to 31.3 milliseconds on an RTX 4090. Forecasting execution states directly removes observation staleness in real-time robot control.</p><a class="go" href="https://arxiv.org/abs/2612.17132" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>Qwen-Image-2.1 aligns RGB and RGBA latent spaces for native transparency while caching image tokens for a 6.70x multi-image editing speedup. A major open-weight release targeting real graphic design workflows.</p><a class="go" href="https://arxiv.org/abs/2612.18943" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">HF Daily Papers</span><p>MiniMax-M4 scales to 2.74T parameters with 66B active per token, offloading 1M-token KV caches directly to SSDs via MFlashKV. Aggressive system co-design makes trillion-parameter serving viable on broader accelerator hardware.</p><a class="go" href="https://arxiv.org/abs/2612.11484" target="_blank" rel="noopener">Paper <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">Hacker News</span><p>chonk.cpp runs a 95B MoE at 108.2 tokens per second on a 24 GB RTX 3090 by caching experts and using speculative decoding. High throughput for oversized models on consumer silicon.</p><a class="go" href="https://github.com/V3sr/chonk.cpp" target="_blank" rel="noopener">Link <span aria-hidden="true">&rarr;</span></a></li>
+<li><span class="src mono">Hugging Face blog</span><p>Diffusers.js runs image, video, and audio diffusion models directly in web browsers using 257 custom WebGPU kernels without file conversion. Client-side generation removes server hosting bills and keeps prompt data strictly private.</p><a class="go" href="https://huggingface.co/blog/diffusersjs" target="_blank" rel="noopener">Read <span aria-hidden="true">&rarr;</span></a></li>
+</ul>
+</section>
+<footer class="mono">Next issue in 15 days</footer>
+</div>

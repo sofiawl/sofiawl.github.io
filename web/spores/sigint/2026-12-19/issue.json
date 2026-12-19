@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-19",
+  "opener": "Traditional 3D vision pipelines run standalone object detectors on isolated frames before passing tabular coordinates to a language model. By projecting multi-view camera features and depth directly into patch tokens, an autoregressive model can process continuous geometric space alongside text prompts. The attention layers cross-reference ray geometry across viewpoints simultaneously rather than resolving bounding box conflicts post hoc. This allows the network to predict oriented 3D bounding boxes straight from language cues through standard next-token loss.",
+  "opener_url": "https://arxiv.org/abs/2612.19038",
+  "top": [
+    {
+      "body": "GPT-6.3 Astra scores higher on Terminal-Bench 4.1 than Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable's task cost. That cost advantage matters for long coding runs.",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "label": "Read",
+      "source": "Hacker News",
+      "title": "GPT-6.3 Astra"
+    },
+    {
+      "body": "Skydive executes desktop actions on macOS via text or voice over 10 times faster than earlier ChatGPT computer use. Interactive speeds make desktop agent workflows practical rather than an exercise in waiting.",
+      "url": "https://openai.com/index/meet-skydive/",
+      "label": "Read",
+      "source": "Hacker News",
+      "title": "Skydive"
+    },
+    {
+      "body": "Anthropic and OpenAI found mathematical weaknesses in existing internet cryptography, prompting both labs to target migration by the first half of 2027. A stark reminder that current encryption standards face shrinking shelf lives.",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "label": "Read",
+      "source": "Hacker News",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography"
+    },
+    {
+      "body": "Nano Banana 3 adds layer splitting, hex-code recoloring, and native transparent background exports to image generation. Targeted layer editing finally makes image models practical for graphic design pipelines.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "label": "Read",
+      "source": "Hacker News",
+      "title": "Nano Banana 3"
+    }
+  ],
+  "rest": [
+    {
+      "body": "360-JEPA adapts visual backbones to equirectangular distortion across 85,000 panoramas in 1.5 GPU hours by predicting momentum-teacher representations along physical rays. A clever self-supervised shortcut that fixes distortion without custom architectures.",
+      "url": "https://arxiv.org/abs/2612.22573",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "360°-JEPA: Latent Prediction Is All You Need"
+    },
+    {
+      "body": "LingSante-3.1-flash releases as an open-weight mixture-of-experts model with 560B total and 25B active parameters per token. A rare open release tackling multi-stage clinical workflows directly.",
+      "url": "https://arxiv.org/abs/2612.16318",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence"
+    },
+    {
+      "body": "Qwen-SVG unifies text, vector graphics, animation, and audio generation under a single code-generation format using discrete cosine transform coefficients. Treating multimodal generation as pure executable code sidesteps messy cross-modal tokenizers.",
+      "url": "https://arxiv.org/abs/2612.15631",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation"
+    },
+    {
+      "body": "CausalViT uses recurrent delta attention across frames and drops up to 75% of visual tokens with PatchSelector for a 2.23x prefill speedup. Essential efficiency for streaming long video directly into language contexts.",
+      "url": "https://arxiv.org/abs/2612.11463",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale"
+    },
+    {
+      "body": "MiniMax Sparse Attention 2 cuts per-token KV cache fourfold over MiniMax-M3 and moves KV loading off the critical path. Co-designing attention sparsity around memory access delivers actual throughput where theoretical FLOP reductions fail.",
+      "url": "https://arxiv.org/abs/2612.07395",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale"
+    },
+    {
+      "body": "ReMemSplat queries past 3D Gaussians through spatial rendering and token retrieval to avoid redundant representations during streaming scene reconstruction. A clean fix for the memory bloat that plagues continuous feed-forward splatting.",
+      "url": "https://arxiv.org/abs/2612.17335",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval"
+    },
+    {
+      "body": "SLICE limits diffusion steps to edit-related tokens and measures drift with periodic dense evaluations, achieving a 2.35x speedup on FLUX.1 Kontext. A practical inference trick that accelerates localized edits without retraining.",
+      "url": "https://arxiv.org/abs/2612.16694",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "Edit What Matters: Context-Aware Sparse Inference for Visual Editing"
+    },
+    {
+      "body": "WM4VLA predicts future visual observations at scheduled execution horizons, cutting world-model latency from 4.18 seconds to 31.3 milliseconds on an RTX 4090. Forecasting execution states directly removes observation staleness in real-time robot control.",
+      "url": "https://arxiv.org/abs/2612.17132",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "Real-Time VLAs with World Model Foresight"
+    },
+    {
+      "body": "Qwen-Image-2.1 aligns RGB and RGBA latent spaces for native transparency while caching image tokens for a 6.70x multi-image editing speedup. A major open-weight release targeting real graphic design workflows.",
+      "url": "https://arxiv.org/abs/2612.18943",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model"
+    },
+    {
+      "body": "MiniMax-M4 scales to 2.74T parameters with 66B active per token, offloading 1M-token KV caches directly to SSDs via MFlashKV. Aggressive system co-design makes trillion-parameter serving viable on broader accelerator hardware.",
+      "url": "https://arxiv.org/abs/2612.11484",
+      "label": "Paper",
+      "source": "HF Daily Papers",
+      "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints"
+    },
+    {
+      "body": "chonk.cpp runs a 95B MoE at 108.2 tokens per second on a 24 GB RTX 3090 by caching experts and using speculative decoding. High throughput for oversized models on consumer silicon.",
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "label": "Link",
+      "source": "Hacker News",
+      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)"
+    },
+    {
+      "body": "Diffusers.js runs image, video, and audio diffusion models directly in web browsers using 257 custom WebGPU kernels without file conversion. Client-side generation removes server hosting bills and keeps prompt data strictly private.",
+      "url": "https://huggingface.co/blog/diffusersjs",
+      "label": "Read",
+      "source": "Hugging Face blog",
+      "title": "Introducing Diffusers.js: local image, video and music generation in your browser"
+    }
+  ]
+}
